@@ -1,20 +1,19 @@
-import {useEffect, useState} from "react";
-import {getEmployee} from "../services/employeeApi";
+import { useEffect, useState } from "react";
+import { getEmployee } from "../services/employeeApi";
 
-export default function EmployeeList(){
-    const [getemployee, setEmployee] = useState([]);
+function employeeList(){
+    const [employee, setEmployee] = useState([]);
 
     useEffect( () => {
-        fetchEmployee();
+        getEmployee();
     }, []);
 
-    const fetchEmployee = async()=>{
+    const getEmployee = async()=>{
         try{
             const response = await getEmployee();
             setEmployee(response.data);
         }catch(error){
-            console.log(error);
-            
+            console.log(error);            
         }
 
     };
@@ -33,3 +32,6 @@ export default function EmployeeList(){
         </div>
     );
 }
+
+
+export default employeeList;
