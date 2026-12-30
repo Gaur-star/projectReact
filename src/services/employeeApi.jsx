@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const Api = "http://localhost:5000/Api/employee";
+const Api = "localhost:5000/api/student";
 
 
 // GET DATA
